@@ -300,7 +300,7 @@ const RFInsights = (() => {
 
     // How you compare nearby: similar businesses on Google Maps (needs one business in view)
     areaBiz = inView.length === 1 ? inView[0] : null;
-    const areaHtml = areaCard(areaBiz, multi);
+    const areaHtml = areaCard(areaBiz, multi, areaBiz ? cur.filter((r) => r.business_id === areaBiz.id) : []);
 
     // CSAT by business type (portfolio) or benchmark (owner)
     let segHtml = '';
@@ -482,7 +482,7 @@ const RFInsights = (() => {
     if (d > -0.5) return ['close', '▼'];
     return ['below', '▼'];
   }
-  function areaCard(b, multi) {
+  function areaCard(b, multi, myRows = []) {
     if (!b) return multi ? `<div class="card ix-area"><h3>📍 ${tr('ins.area.t')}</h3><p class="muted small">${tr('ins.area.pick')}</p></div>` : '';
     const t = b.businessType || 'restaurant';
     const cat = areaCat(b);
@@ -494,11 +494,11 @@ const RFInsights = (() => {
       </div>`;
     let body = '';
     if (res?.error) body = `<p class="ix-empty">${tr(`area.err.${res.error}`)}</p>`;
-    else if (res?.places) body = areaResult(b, res);
+    else if (res?.places) body = areaResult(b, res, myRows);
     return `<div class="card ix-area"><h3>📍 ${tr('ins.area.t')}</h3><p class="muted small">${tr('ins.area.x', { name: esc(label(b)) })}</p>${controls}
       ${state.sample ? `<p class="ix-banner">${tr('ins.area.sample')}</p>` : ''}${body}</div>`;
   }
-  function areaResult(b, res) {
+  function areaResult(b, res, myRows = []) {
     const rated = res.places.filter((p) => p.rating != null && p.count > 0);
     if (!rated.length) return `<p class="ix-empty">${tr('ins.area.none', { d: distTxt(res.radius) })}</p>`;
     const mean = rated.reduce((s, p) => s + p.rating, 0) / rated.length;
@@ -537,7 +537,39 @@ const RFInsights = (() => {
       ${items.map((x) => { const tip = esc(tr('ins.tip.mention', { t: tr(`a.topic.${x.k}`), p: num(x.p), n: num(x.n) })); return `<span class="ix-ml" data-tip="${tip}">${ISSUE_ICON[x.k] || ''} ${tr(`a.topic.${x.k}`)}</span>
         <span class="ix-mc pos" data-tip="${tip}"><i style="width:${(100 * x.p) / m}%"></i><b>${num(x.p)}</b></span>
         <span class="ix-mc neg" data-tip="${tip}"><i style="width:${(100 * x.n) / m}%"></i><b>${num(x.n)}</b></span>`; }).join('')}</div>` : '';
-    return tiles + list + mentions + `<p class="muted small ix-area-src">${tr('ins.area.src')}</p>`;
+    // What this tells you: plain-language findings worked out from the numbers above (rules, no AI)
+    const notes = [];
+    const fmtD = (d) => num(+Math.abs(d).toFixed(1));
+    if (mine != null && bd) notes.push(tr(`ins.area.f.${bd[0] === 'above' ? 'above' : bd[0] === 'par' ? 'par' : 'below'}`, { d: fmtD(diff), avg: stars(mean), r: num(rank), n: num(all.length) }));
+    // Best-rated nearby, ignoring places with only a handful of reviews
+    const solid = rated.filter((p) => p.count >= 30);
+    const lead = (solid.length ? solid : rated).slice().sort((a, z) => z.rating - a.rating || z.count - a.count)[0];
+    if (lead && mine != null && mine >= lead.rating) notes.push(tr('ins.area.f.leaderYou'));
+    else if (lead) notes.push(tr('ins.area.f.leader', { name: esc(lead.name), rating: stars(lead.rating), count: num(lead.count), dist: distTxt(lead.distance) }));
+    // Review volume: how many Google reviews you have against the typical nearby business
+    const counts = rated.map((p) => p.count).sort((a, z) => a - z);
+    const med = counts[Math.floor(counts.length / 2)];
+    if (med != null && res.me.count != null) notes.push(tr(res.me.count >= med ? 'ins.area.f.volMore' : 'ins.area.f.volLess', { mine: num(res.me.count), med: num(med) }));
+    const high = rated.filter((p) => p.rating >= 4.5).length;
+    if (high) notes.push(tr('ins.area.f.high', { k: num(high), n: num(rated.length) }));
+    // Topics: where nearby places are weak and you are strong, and the other way round
+    if (revs.length) {
+      const share = (x, of) => (of ? (100 * x) / of : 0);
+      const theirs = Object.fromEntries(items.map((x) => [x.k, { neg: share(x.n, revs.length), pos: share(x.p, revs.length) }]));
+      const myT = myRows.map((r) => topicsOf(r)).filter((t) => t.length);
+      const praisedTop = items.slice().sort((a, z) => z.p - a.p)[0];
+      if (praisedTop?.p) notes.push(tr('ins.area.f.praised', { topic: tr(`a.topic.${praisedTop.k}`), x: pct(theirs[praisedTop.k].pos) }));
+      if (myT.length >= 5) {
+        const myNeg = (k) => share(myT.filter((t) => t.some((x) => x.k === k && x.pol === 'neg')).length, myT.length);
+        const gaps = keys.map((k) => ({ k, them: theirs[k]?.neg || 0, me: myNeg(k) }));
+        const win = gaps.filter((g) => g.them >= 15 && g.me <= g.them / 2).sort((a, z) => (z.them - z.me) - (a.them - a.me))[0];
+        const watch = gaps.filter((g) => g.me - g.them >= 15).sort((a, z) => (z.me - z.them) - (a.me - a.them))[0];
+        if (win) notes.push(tr('ins.area.f.win', { topic: tr(`a.topic.${win.k}`), x: pct(win.them), y: pct(win.me) }));
+        if (watch) notes.push(tr('ins.area.f.watch', { topic: tr(`a.topic.${watch.k}`), x: pct(watch.them), y: pct(watch.me) }));
+      } else notes.push(tr('ins.area.f.few', { n: num(myT.length) }));
+    }
+    const findings = notes.length ? `<div class="ix-area-notes"><h4 class="ix-area-h">${tr('ins.area.f.t')}</h4><ul>${notes.map((n) => `<li>${n}</li>`).join('')}</ul></div>` : '';
+    return tiles + findings + list + mentions + `<p class="muted small ix-area-src">${tr('ins.area.src')}</p>`;
   }
   async function areaRun() {
     const b = areaBiz;

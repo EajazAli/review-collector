@@ -231,3 +231,37 @@ I18N.add({
     "area.err.engine": "تعذّر الوصول إلى Google. حاول بعد قليل."
   },
 });
+
+/* Area benchmark findings */
+I18N.add({
+  en: {
+    "ins.area.f.t": "What this tells you",
+    "ins.area.f.above": "You are <b>{d}★ above</b> the area average of {avg}, and rank #{r} of {n} nearby.",
+    "ins.area.f.par": "You are <b>on par</b> with the area average of {avg}, and rank #{r} of {n} nearby.",
+    "ins.area.f.below": "You are <b>{d}★ below</b> the area average of {avg}, and rank #{r} of {n} nearby.",
+    "ins.area.f.leader": "The best-rated nearby is <b>{name}</b>: {rating} from {count} reviews, {dist} away.",
+    "ins.area.f.leaderYou": "You are the <b>best-rated</b> business of this kind nearby.",
+    "ins.area.f.volMore": "You have {mine} Google reviews, more than the typical nearby business ({med}).",
+    "ins.area.f.volLess": "You have {mine} Google reviews; the typical nearby business has {med}. More reviews help you show up higher on Google Maps, so keep your QR codes in view.",
+    "ins.area.f.high": "{k} of {n} nearby businesses are rated 4.5★ or higher.",
+    "ins.area.f.praised": "Customers nearby most often praise <b>{topic}</b> ({x} of their reviews).",
+    "ins.area.f.win": "Opportunity: customers nearby often complain about <b>{topic}</b> ({x} of their reviews), but it is rarely a complaint for you ({y}).",
+    "ins.area.f.watch": "Watch out: <b>{topic}</b> is a complaint in {y} of your reviews, against {x} nearby.",
+    "ins.area.f.few": "Only {n} of your reviews in this period mention a topic, so the topic comparison with nearby businesses needs more reviews."
+  },
+  ar: {
+    "ins.area.f.t": "ماذا يعني هذا",
+    "ins.area.f.above": "أنت <b>أعلى بـ {d}★</b> من متوسط المنطقة البالغ {avg}، وترتيبك #{r} من {n} منشأة قريبة.",
+    "ins.area.f.par": "أنت <b>مساوٍ</b> لمتوسط المنطقة البالغ {avg}، وترتيبك #{r} من {n} منشأة قريبة.",
+    "ins.area.f.below": "أنت <b>أقل بـ {d}★</b> من متوسط المنطقة البالغ {avg}، وترتيبك #{r} من {n} منشأة قريبة.",
+    "ins.area.f.leader": "الأعلى تقييماً بالقرب منك هو <b>{name}</b>: {rating} من {count} مراجعة، على بعد {dist}.",
+    "ins.area.f.leaderYou": "أنت <b>الأعلى تقييماً</b> بين المنشآت المشابهة القريبة.",
+    "ins.area.f.volMore": "لديك {mine} مراجعة على Google، أكثر من المنشأة القريبة المعتادة ({med}).",
+    "ins.area.f.volLess": "لديك {mine} مراجعة على Google، بينما لدى المنشأة القريبة المعتادة {med}. المراجعات الأكثر تساعدك على الظهور أعلى في خرائط Google، فأبقِ رموز QR ظاهرة.",
+    "ins.area.f.high": "{k} من {n} منشأة قريبة تقييمها ٤٫٥★ أو أعلى.",
+    "ins.area.f.praised": "أكثر ما يمدحه العملاء بالقرب منك هو <b>{topic}</b> ({x} من مراجعاتهم).",
+    "ins.area.f.win": "فرصة: يشتكي العملاء بالقرب منك كثيراً من <b>{topic}</b> ({x} من مراجعاتهم)، بينما نادراً ما تكون شكوى لديك ({y}).",
+    "ins.area.f.watch": "انتبه: <b>{topic}</b> شكوى في {y} من مراجعاتك، مقابل {x} لدى المنشآت القريبة.",
+    "ins.area.f.few": "تذكر {n} فقط من مراجعاتك في هذه الفترة موضوعاً ما، لذا تحتاج مقارنة المواضيع إلى مراجعات أكثر."
+  },
+});
