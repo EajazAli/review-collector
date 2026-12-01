@@ -1,6 +1,8 @@
 /* Landing page: English / Arabic. Keys match data-i18n-html in index.html. */
 I18N.add({
   "en": {
+    "lp.privacy": "Privacy Policy",
+    "lp.terms": "Terms of Service",
     "lp.ft.p2": "Compare your Google rating and reviews with similar businesses near you, and see where you can win.",
     "lp.ft.t2": "Area benchmark",
     "lp.ft.p1": "Each review is split into the topics it mentions, praise or complaint, in Arabic and English. Each topic counts once per review.",
@@ -346,6 +348,8 @@ I18N.add({
     "lp.ind.a2": "Restaurants, cafés, hospitals, clinics, hotels, salons, shops and any other business that serves customers in person. We set the feedback options to match your type of business."
   },
   "ar": {
+    "lp.privacy": "سياسة الخصوصية",
+    "lp.terms": "شروط الخدمة",
     "lp.ft.p2": "قارن تقييمك ومراجعاتك على Google بالمنشآت المشابهة القريبة منك، واعرف أين يمكنك التفوق.",
     "lp.ft.t2": "مقارنة المنطقة",
     "lp.ft.p1": "يُقسَّم كل تقييم إلى المواضيع التي يذكرها، مدحاً أو شكوى، بالعربية والإنجليزية. يُحسب كل موضوع مرة واحدة لكل تقييم.",
