@@ -495,7 +495,7 @@ const RFInsights = (() => {
     let body = '';
     if (res?.error) body = `<p class="ix-empty">${tr(`area.err.${res.error}`)}</p>`;
     else if (res?.places) body = areaResult(b, res, myRows);
-    return `<div class="card ix-area"><h3>📍 ${tr('ins.area.t')}</h3><p class="muted small">${tr('ins.area.x', { name: esc(label(b)) })}</p>${controls}
+    return `<div class="card ix-area"><h3>📍 ${tr('ins.area.t')}</h3><p class="muted small">${tr('ins.area.x', { name: esc(label(b)), who: tr(`ins.who.${b.businessType || 'restaurant'}`) })}</p>${controls}
       ${state.sample ? `<p class="ix-banner">${tr('ins.area.sample')}</p>` : ''}${body}</div>`;
   }
   function areaResult(b, res, myRows = []) {
@@ -536,7 +536,7 @@ const RFInsights = (() => {
       return { k, p: hit.filter((x) => x.pol === 'pos').length, n: hit.filter((x) => x.pol === 'neg').length };
     }).filter((x) => x.p + x.n).sort((a, z) => (z.p + z.n) - (a.p + a.n));
     const m = Math.max(1, ...items.map((x) => Math.max(x.p, x.n)));
-    const mentions = items.length ? `<h4 class="ix-area-h">${tr('ins.area.mentions')}</h4><p class="muted small">${tr('ins.area.mentionsSub', { n: num(revs.length) })}</p>
+    const mentions = items.length ? `<h4 class="ix-area-h">${tr('ins.area.mentions', { who: tr(`ins.who.${b.businessType || 'restaurant'}`) })}</h4><p class="muted small">${tr('ins.area.mentionsSub', { n: num(revs.length) })}</p>
       <div class="ix-mix"><span></span><span class="ix-mh">👍 ${tr('ins.praise')}</span><span class="ix-mh">👎 ${tr('ins.complaint')}</span>
       ${items.map((x) => { const tip = esc(tr('ins.tip.mention', { t: tr(`a.topic.${x.k}`), p: num(x.p), n: num(x.n) })); return `<span class="ix-ml" data-tip="${tip}">${ISSUE_ICON[x.k] || ''} ${tr(`a.topic.${x.k}`)}</span>
         <span class="ix-mc pos" data-tip="${tip}"><i style="width:${(100 * x.p) / m}%"></i><b>${num(x.p)}</b></span>
@@ -562,13 +562,13 @@ const RFInsights = (() => {
       const theirs = Object.fromEntries(items.map((x) => [x.k, { neg: share(x.n, revs.length), pos: share(x.p, revs.length) }]));
       const myT = myRows.map((r) => topicsOf(r)).filter((t) => t.length);
       const praisedTop = items.slice().sort((a, z) => z.p - a.p)[0];
-      if (praisedTop?.p) notes.push(tr('ins.area.f.praised', { topic: tr(`a.topic.${praisedTop.k}`), x: pct(theirs[praisedTop.k].pos) }));
+      if (praisedTop?.p) notes.push(tr('ins.area.f.praised', { who: tr(`ins.who.${b.businessType || 'restaurant'}`), topic: tr(`a.topic.${praisedTop.k}`), x: pct(theirs[praisedTop.k].pos) }));
       if (myT.length >= 5) {
         const myNeg = (k) => share(myT.filter((t) => t.some((x) => x.k === k && x.pol === 'neg')).length, myT.length);
         const gaps = keys.map((k) => ({ k, them: theirs[k]?.neg || 0, me: myNeg(k) }));
         const win = gaps.filter((g) => g.them >= 15 && g.me <= g.them / 2).sort((a, z) => (z.them - z.me) - (a.them - a.me))[0];
         const watch = gaps.filter((g) => g.me - g.them >= 15).sort((a, z) => (z.me - z.them) - (a.me - a.them))[0];
-        if (win) notes.push(tr('ins.area.f.win', { topic: tr(`a.topic.${win.k}`), x: pct(win.them), y: pct(win.me) }));
+        if (win) notes.push(tr('ins.area.f.win', { who: tr(`ins.who.${b.businessType || 'restaurant'}`), topic: tr(`a.topic.${win.k}`), x: pct(win.them), y: pct(win.me) }));
         if (watch) notes.push(tr('ins.area.f.watch', { topic: tr(`a.topic.${watch.k}`), x: pct(watch.them), y: pct(watch.me) }));
       } else notes.push(tr('ins.area.f.few', { n: num(myT.length) }));
     }
@@ -589,13 +589,21 @@ const RFInsights = (() => {
     let seed = 11 + b.id.length; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const pick = (a) => a[Math.floor(rnd() * a.length)];
     const names = { restaurant: ['Corniche Grill', 'Red Sea Fish', 'Spice Lane', 'Sultan Kitchen', 'Harbour Bites', 'Golden Kabsa', 'Nakheel Diner', 'Pearl Seafood', 'Sahara Shawarma', 'Blue Wave Café', 'Olive Tree', 'Marina Burgers', 'Dune Steak', 'Saffron House'],
-      hotel: ['Palm Bay Hotel', 'Seaview Suites', 'Old Town Inn', 'Harbour Hotel', 'Desert Rose Hotel', 'Marina Stay'], clinic: ['Care Plus Clinic', 'Bright Smile Dental', 'City Medical Centre', 'Family Clinic', 'Pearl Dental'], salon: ['Lumière Salon', 'Gold Scissors', 'Velvet Spa', 'Glam Studio'] };
+      hotel: ['Palm Bay Hotel', 'Seaview Suites', 'Old Town Inn', 'Harbour Hotel', 'Desert Rose Hotel', 'Marina Stay', 'Al Noor Residence', 'Corniche Apartments'],
+      clinic: ['Care Plus Clinic', 'Bright Smile Dental', 'City Medical Centre', 'Family Clinic', 'Pearl Dental', 'Al Shifa Hospital', 'Wellcare Medical Complex', 'Skin & Laser Clinic', 'Rehab Physio Centre'],
+      salon: ['Lumière Salon', 'Gold Scissors', 'Velvet Spa', 'Glam Studio', 'Classic Barber', 'Nail Bar Jeddah'],
+      retail: ['City Mart', 'Style Corner', 'Tech Hub', 'Home Plus', 'Family Market', 'Scent House', 'Phone World'],
+      other: ['Speedy Car Wash', 'Fit Zone Gym', 'Clean Press Laundry', 'Pro Auto Care', 'Travel Point'] };
     const say = { restaurant: ['Delicious food and friendly staff', 'Service was slow tonight', 'الأكل لذيذ والخدمة سريعة', 'Too expensive for the portion', 'المكان نظيف والموظفين محترمين', 'Food arrived cold', 'Great value, will come again', 'الطاولة وسخة', 'Waiter was rude'],
+      clinic: ['The doctor explained everything clearly', 'Waited over an hour for my appointment', 'الانتظار طويل', 'Insurance approval took forever', 'الدكتور ممتاز ومتعاون', 'Reception staff were rude', 'Clean and well organised', 'Could not get an appointment for two weeks', 'الممرضات محترمات'],
+      hotel: ['Room was clean and comfortable', 'Check-in took too long', 'الغرفة نظيفة ومريحة', 'Staff were very helpful', 'Too expensive for what you get', 'Air conditioning was noisy', 'الاستقبال تعامله ممتاز'],
+      salon: ['Great haircut, very professional', 'Waited too long even with a booking', 'النتيجة رائعة', 'Staff were rude', 'Very clean place', 'Too expensive', 'الحلاق محترف'],
+      retail: ['Item was out of stock', 'Friendly staff', 'المنتج غير متوفر', 'Prices are high', 'Clean and tidy store', 'Long queue at the cashier', 'البائع خدوم'],
       other: ['Friendly staff, very clean', 'Waited too long', 'خدمة ممتازة', 'Prices are high', 'المكان غير نظيف', 'Quick and professional', 'Not worth the money'] };
     const t = b.businessType || 'restaurant';
-    const list = (names[t] || names.salon).map((name, i) => ({
+    const list = (names[t] || names.other).map((name, i) => ({
       name, rating: Math.round((3.4 + rnd() * 1.5) * 10) / 10, count: 20 + Math.floor(rnd() * 900), distance: 150 + Math.floor(rnd() * (area.radius - 150)), url: '',
-      reviews: Array.from({ length: 5 }, () => { const text = pick(say[t] || say.other); return { rating: /slow|cold|rude|expensive|long|high|worth|وسخ|غير/i.test(text) ? 2 : 5, text }; }),
+      reviews: Array.from({ length: 5 }, () => { const text = pick(say[t] || say.other); return { rating: /slow|cold|rude|expensive|long|high|worth|forever|could not|out of stock|noisy|over an hour|وسخ|غير|طويل/i.test(text) ? 2 : 5, text }; }),
     })).filter((p) => p.distance <= area.radius);
     return { me: { name: label(b), rating: 4.2, count: 386 }, radius: area.radius, places: list };
   }

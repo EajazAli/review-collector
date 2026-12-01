@@ -26,8 +26,8 @@ const DEFAULT_TYPES: Record<string, string[]> = {
   restaurant: ['restaurant'],
   hotel: ['hotel'],
   salon: ['beauty_salon', 'hair_salon', 'barber_shop'],
-  clinic: ['dental_clinic', 'doctor', 'hospital'],
-  retail: ['clothing_store', 'electronics_store', 'supermarket'],
+  clinic: ['medical_clinic', 'medical_center', 'hospital', 'dental_clinic'],
+  retail: ['store'],
   other: [],
 };
 

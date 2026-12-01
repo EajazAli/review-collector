@@ -267,3 +267,35 @@ I18N.add({
 });
 
 I18N.add({ en: { 'ins.area.skipped': '{n} with under 10 reviews left out' }, ar: { 'ins.area.skipped': 'استُبعدت {n} لديها أقل من ١٠ مراجعات' } });
+
+/* Every business type: categories, names and wording */
+I18N.add({
+  en: {
+    "ins.who.restaurant": "customers",
+    "ins.who.hotel": "guests",
+    "ins.who.clinic": "patients",
+    "ins.who.salon": "clients",
+    "ins.who.retail": "shoppers",
+    "ins.who.other": "customers",
+    "ins.area.x": "Similar businesses near {name} on Google Maps: their rating, number of reviews and what their {who} mention.",
+    "ins.area.mentions": "What their {who} mention",
+    "ins.area.f.praised": "{who} nearby most often praise <b>{topic}</b> ({x} of their reviews).",
+    "ins.area.f.win": "Opportunity: {who} nearby often complain about <b>{topic}</b> ({x} of their reviews), but it is rarely a complaint for you ({y}).",
+    "ins.c.heatBiz.clinic": "Problems by hospital or clinic"
+  },
+  ar: {
+    "ins.who.restaurant": "العملاء",
+    "ins.who.hotel": "النزلاء",
+    "ins.who.clinic": "المرضى",
+    "ins.who.salon": "العملاء",
+    "ins.who.retail": "المتسوقون",
+    "ins.who.other": "العملاء",
+    "ins.area.x": "منشآت مشابهة قريبة من {name} على خرائط Google: تقييمها وعدد مراجعاتها وما يذكره {who}.",
+    "ins.area.mentions": "ماذا يذكر {who}",
+    "ins.area.f.praised": "أكثر ما يمدحه {who} بالقرب منك هو <b>{topic}</b> ({x} من مراجعاتهم).",
+    "ins.area.f.win": "فرصة: يشتكي {who} بالقرب منك كثيراً من <b>{topic}</b> ({x} من مراجعاتهم)، بينما نادراً ما تكون شكوى لديك ({y}).",
+    "ins.c.heatBiz.clinic": "المشكلات حسب المستشفى أو العيادة"
+  },
+});
+
+I18N.add({ en: { 'ins.area.f.praised': 'Nearby, {who} most often praise <b>{topic}</b> ({x} of their reviews).', 'ins.area.f.win': 'Opportunity: nearby {who} often complain about <b>{topic}</b> ({x} of their reviews), but it is rarely a complaint for you ({y}).' }, ar: {} });

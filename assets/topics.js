@@ -24,8 +24,8 @@ const RFTopics = (() => {
       ar: ['خدمه', 'بطي', 'سريع', 'انتظار', 'انتظرنا', 'انتظرت', 'تاخر', 'تاخير', 'دقيقه', 'دقايق', 'الطلب', 'طلبنا'],
     },
     staff: {
-      en: ['staff', 'waiter', 'waitress', 'server', 'team', 'employee', 'receptionist', 'manager', 'cashier', 'rude', 'friendly', 'polite', 'attitude', 'helpful', 'nurse', 'barber', 'stylist', 'host$', 'guy$', 'lady$', 'people', 'welcom', 'impolite', 'ignored', 'smil'],
-      ar: ['موظف', 'العامل', 'العمال', 'ويتر', 'جرسون', 'الاستقبال', 'المدير', 'كاشير', 'تعامل', 'اسلوب', 'محترم', 'وقح', 'لطيف', 'ممرض', 'حلاق', 'الشباب', 'البنات', 'ترحيب', 'خدوم', 'قليل ادب', 'ابتسام'],
+      en: ['staff', 'waiter', 'waitress', 'server', 'team', 'employee', 'receptionist', 'reception', 'nurse', 'security', 'housekeep', 'concierge', 'therapist', 'salesm', 'sales staff', 'manager', 'cashier', 'rude', 'friendly', 'polite', 'attitude', 'helpful', 'nurse', 'barber', 'stylist', 'host$', 'guy$', 'lady$', 'people', 'welcom', 'impolite', 'ignored', 'smil'],
+      ar: ['موظف', 'العامل', 'العمال', 'ويتر', 'جرسون', 'الاستقبال', 'المدير', 'كاشير', 'تعامل', 'اسلوب', 'محترم', 'وقح', 'لطيف', 'ممرض', 'حلاق', 'السكيوريتي', 'الامن', 'البائع', 'المعالج', 'الشباب', 'البنات', 'ترحيب', 'خدوم', 'قليل ادب', 'ابتسام'],
     },
     clean: {
       en: ['clean', 'dirty', 'hygien', 'toilet', 'bathroom', 'washroom', 'restroom', 'smell', 'dust', 'mess', 'spotless', 'filthy', 'insect', 'cockroach', 'stain', 'tidy', 'untidy', 'sticky'],
@@ -44,16 +44,16 @@ const RFTopics = (() => {
       ar: ['تسجيل الدخول', 'تسجيل دخول', 'تسجيل الخروج', 'تسجيل خروج', 'تشيك', 'الحجز', 'المفتاح', 'كرت الغرفه', 'الوصول'],
     },
     wait: {
-      en: ['wait', 'queue', 'line$', 'hour', 'minute', 'late', 'delay', 'long time', 'forever', 'on time', 'quick', 'fast'],
-      ar: ['انتظار', 'انتظرت', 'انتظرنا', 'طابور', 'ساعه', 'دقيقه', 'دقايق', 'تاخر', 'تاخير', 'بسرعه', 'سريع', 'موعدي'],
+      en: ['wait', 'queue', 'line$', 'hour', 'minute', 'late', 'delay', 'long time', 'forever', 'on time', 'quick', 'fast', 'emergency', 'er$', 'waiting room', 'turn'],
+      ar: ['انتظار', 'انتظرت', 'انتظرنا', 'طابور', 'ساعه', 'دقيقه', 'دقايق', 'تاخر', 'تاخير', 'بسرعه', 'سريع', 'موعدي', 'طوارئ', 'الطوارئ', 'دوري', 'غرفه الانتظار'],
     },
     doctor: {
-      en: ['doctor', 'dr$', 'dentist', 'physician', 'consultant', 'specialist', 'diagnos', 'explain', 'treatment', 'examin', 'rushed', 'surgeon'],
-      ar: ['دكتور', 'الطبيب', 'طبيب', 'دكتوره', 'تشخيص', 'شرح', 'علاج', 'كشف', 'استشاري', 'اخصائي', 'جراح'],
+      en: ['doctor', 'dr$', 'dentist', 'physician', 'consultant', 'specialist', 'diagnos', 'explain', 'treatment', 'examin', 'rushed', 'surgeon', 'consult', 'lab$', 'x-ray', 'xray', 'scan', 'test result', 'prescri', 'medicine', 'medication', 'specialist', 'clinic'],
+      ar: ['دكتور', 'الطبيب', 'طبيب', 'دكتوره', 'تشخيص', 'شرح', 'علاج', 'كشف', 'استشاري', 'اخصائي', 'جراح', 'استشاره', 'تحاليل', 'تحليل', 'اشعه', 'وصفه', 'دواء', 'ادويه', 'النتايج', 'العياده'],
     },
     billing: {
-      en: ['bill$', 'bills$', 'billing', 'invoice', 'insurance', 'charged', 'charge', 'payment', 'pay$', 'paid', 'claim', 'approval', 'refund'],
-      ar: ['فاتوره', 'تامين', 'دفع', 'حساب', 'موافقه', 'مطالبه', 'استرجاع', 'مبلغ'],
+      en: ['bill$', 'bills$', 'billing', 'invoice', 'insurance', 'charged', 'charge', 'expensive', 'price', 'cost', 'overcharg', 'cash', 'payment', 'pay$', 'paid', 'claim', 'approval', 'refund'],
+      ar: ['فاتوره', 'تامين', 'دفع', 'غالي', 'سعر', 'اسعار', 'كاش', 'حساب', 'موافقه', 'مطالبه', 'استرجاع', 'مبلغ'],
     },
     booking: {
       en: ['appointment', 'booking', 'book$', 'booked', 'reschedul', 'cancel', 'schedule', 'slot'],
@@ -75,8 +75,8 @@ const RFTopics = (() => {
     ar: ['ممتاز', 'رائع', 'لذيذ', 'حلو', 'نظيف', 'سريع', 'لطيف', 'محترم', 'خدوم', 'روعه', 'جميل', 'افضل', 'يجنن', 'تحفه', 'يستاهل', 'معقول', 'مناسب', 'احترافي', 'شكرا', 'طازج', 'مريح', 'مرتب', 'بسرعه', 'انصح', 'رهيب', 'كويس', 'زين', 'طيب', 'رخيص', 'مبدع'],
   };
   const NEG = {
-    en: ['bad', 'terrible', 'awful', 'horrible', 'poor', 'worst', 'cold', 'rude', 'dirty', 'slow', 'late', 'expensive', 'overpriced', 'disappoint', 'bland', 'salty', 'burnt', 'overcooked', 'undercooked', 'raw$', 'unprofessional', 'ignored', 'mess', 'smell', 'broken', 'noisy', 'problem', 'issue', 'complain', 'never again', 'long', 'wrong', 'forgot', 'missing', 'stale', 'filthy', 'unclean', 'pricey', 'waste', 'hate', 'annoy', 'impolite', 'delay', 'rushed', 'uncomfortable', 'sticky', 'untidy', 'sold out', 'out of stock', 'not available', 'unavailable', 'cancel', 'rejected', 'forever'],
-    ar: ['سيء', 'سيي', 'زفت', 'وسخ', 'قذر', 'بارد', 'بطي', 'متاخر', 'تاخر', 'تاخير', 'غالي', 'مشكله', 'ردي', 'خايس', 'معفن', 'مالح', 'محروق', 'وقح', 'قليل ادب', 'زحمه', 'خربان', 'خراب', 'طويل', 'ما له طعم', 'ماله طعم', 'غلط', 'نسوا', 'ناقص', 'مزعج', 'ازعاج', 'تجاهل', 'مو نظيف', 'غير نظيف', 'سرقه', 'نصب', 'غير متوفر', 'مو متوفر', 'نفذ', 'نفد', 'الغاء', 'رفض', 'تعبان'],
+    en: ['bad', 'terrible', 'awful', 'horrible', 'poor', 'worst', 'cold', 'rude', 'dirty', 'slow', 'late', 'expensive', 'overpriced', 'disappoint', 'bland', 'salty', 'burnt', 'overcooked', 'undercooked', 'raw$', 'unprofessional', 'ignored', 'mess', 'smell', 'broken', 'noisy', 'problem', 'issue', 'complain', 'never again', 'long', 'wrong', 'forgot', 'missing', 'stale', 'filthy', 'unclean', 'pricey', 'waste', 'hate', 'annoy', 'impolite', 'delay', 'rushed', 'uncomfortable', 'sticky', 'untidy', 'sold out', 'out of stock', 'not available', 'unavailable', 'cancel', 'rejected', 'forever', 'no one answer', 'nobody answer', "didn't answer", 'not answering', 'no response', 'never came', 'never called'],
+    ar: ['سيء', 'سيي', 'زفت', 'وسخ', 'قذر', 'بارد', 'بطي', 'متاخر', 'تاخر', 'تاخير', 'غالي', 'مشكله', 'ردي', 'خايس', 'معفن', 'مالح', 'محروق', 'وقح', 'قليل ادب', 'زحمه', 'خربان', 'خراب', 'طويل', 'ما له طعم', 'ماله طعم', 'غلط', 'نسوا', 'ناقص', 'مزعج', 'ازعاج', 'تجاهل', 'مو نظيف', 'غير نظيف', 'سرقه', 'نصب', 'غير متوفر', 'مو متوفر', 'نفذ', 'نفد', 'الغاء', 'رفض', 'تعبان', 'ما يردون', 'ما يرد', 'لا يرد', 'ما احد يرد', 'مافي رد', 'ما جاء', 'ما جو'],
   };
   // Whole words only: "no" must not match "now", "لا" must not match "الاكل"
   const NEGATORS = { en: ['not$', 'no$', 'never$', "isn't$", "wasn't$", "weren't$", "don't$", "didn't$", "doesn't$", 'without$', 'hardly$', "aren't$", "won't$", "couldn't$"], ar: ['مو$', 'مب$', 'مش$', 'ليس$', 'غير$', 'ما$', 'لا$', 'ولا$', 'وما$', 'بدون$', 'مافي$', 'ماكان$'] };
