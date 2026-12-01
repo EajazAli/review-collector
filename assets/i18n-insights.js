@@ -299,3 +299,5 @@ I18N.add({
 });
 
 I18N.add({ en: { 'ins.area.f.praised': 'Nearby, {who} most often praise <b>{topic}</b> ({x} of their reviews).', 'ins.area.f.win': 'Opportunity: nearby {who} often complain about <b>{topic}</b> ({x} of their reviews), but it is rarely a complaint for you ({y}).' }, ar: {} });
+
+I18N.add({ en: { 'ins.area.f.none': 'None of your reviews in this period mention a topic yet, so there is nothing to compare with nearby businesses. This fills in as customers write comments.' }, ar: { 'ins.area.f.none': 'لا تذكر أي من مراجعاتك في هذه الفترة موضوعاً بعد، لذا لا يوجد ما يُقارن بالمنشآت القريبة. سيظهر هذا مع كتابة العملاء لتعليقاتهم.' } });

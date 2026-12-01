@@ -507,7 +507,7 @@ const RFInsights = (() => {
     if (!rated.length) return `<p class="ix-empty">${tr('ins.area.none', { d: distTxt(res.radius) })}</p>`;
     const mean = rated.reduce((s, p) => s + p.rating, 0) / rated.length;
     const mine = res.me.rating;
-    const diff = mine == null ? null : mine - mean;
+    const diff = mine == null ? null : Math.round((mine - mean) * 10) / 10;
     const bd = band(diff);
     const all = [...rated.map((p) => ({ ...p, you: false })), ...(mine != null ? [{ name: res.me.name, rating: mine, count: res.me.count, distance: 0, you: true }] : [])]
       .sort((a, z) => z.rating - a.rating || z.count - a.count);
@@ -570,7 +570,7 @@ const RFInsights = (() => {
         const watch = gaps.filter((g) => g.me - g.them >= 15).sort((a, z) => (z.me - z.them) - (a.me - a.them))[0];
         if (win) notes.push(tr('ins.area.f.win', { who: tr(`ins.who.${b.businessType || 'restaurant'}`), topic: tr(`a.topic.${win.k}`), x: pct(win.them), y: pct(win.me) }));
         if (watch) notes.push(tr('ins.area.f.watch', { topic: tr(`a.topic.${watch.k}`), x: pct(watch.them), y: pct(watch.me) }));
-      } else notes.push(tr('ins.area.f.few', { n: num(myT.length) }));
+      } else notes.push(myT.length ? tr('ins.area.f.few', { n: num(myT.length) }) : tr('ins.area.f.none'));
     }
     const findings = notes.length ? `<div class="ix-area-notes"><h4 class="ix-area-h">${tr('ins.area.f.t')}</h4><ul>${notes.map((n) => `<li>${n}</li>`).join('')}</ul></div>` : '';
     return tiles + findings + list + mentions + `<p class="muted small ix-area-src">${tr('ins.area.src')}</p>`;
