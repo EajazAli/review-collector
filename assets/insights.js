@@ -499,7 +499,11 @@ const RFInsights = (() => {
       ${state.sample ? `<p class="ix-banner">${tr('ins.area.sample')}</p>` : ''}${body}</div>`;
   }
   function areaResult(b, res, myRows = []) {
-    const rated = res.places.filter((p) => p.rating != null && p.count > 0);
+    // Places with only a handful of reviews (new listings, food trucks) would skew the average and the rank
+    const anyRated = res.places.filter((p) => p.rating != null && p.count > 0);
+    const established = anyRated.filter((p) => p.count >= 10);
+    const rated = established.length >= 3 ? established : anyRated;
+    const skipped = anyRated.length - rated.length;
     if (!rated.length) return `<p class="ix-empty">${tr('ins.area.none', { d: distTxt(res.radius) })}</p>`;
     const mean = rated.reduce((s, p) => s + p.rating, 0) / rated.length;
     const mine = res.me.rating;
@@ -510,7 +514,7 @@ const RFInsights = (() => {
     const rank = all.findIndex((p) => p.you) + 1;
     const tiles = `<div class="ix-area-tiles">
         <div class="ix-at"><span>${tr('ins.area.you')}</span><b>${stars(mine)}</b><small>${tr('ins.area.reviews', { n: num(res.me.count || 0) })}</small></div>
-        <div class="ix-at"><span>${tr('ins.area.avg')}</span><b>${stars(mean)}</b><small>${tr('ins.area.avgHint', { n: num(rated.length), d: distTxt(res.radius) })}</small></div>
+        <div class="ix-at"><span>${tr('ins.area.avg')}</span><b>${stars(mean)}</b><small>${tr('ins.area.avgHint', { n: num(rated.length), d: distTxt(res.radius) })}${skipped ? ` · ${tr('ins.area.skipped', { n: num(skipped) })}` : ''}</small></div>
         <div class="ix-at"><span>${tr('ins.area.diff')}</span><b class="ix-band ${bd ? bd[0] : ''}">${diff == null ? '–' : `${diff >= 0 ? '+' : '−'}${num(+Math.abs(diff).toFixed(1))}`}</b><small>${bd ? `<span class="ix-band ${bd[0]}">${bd[1]} ${tr(`ins.area.${bd[0]}`)}</span>` : ''}</small></div>
         <div class="ix-at"><span>${tr('ins.area.rank')}</span><b>${rank ? `#${num(rank)}` : '–'}</b><small>${tr('ins.area.rankOf', { n: num(all.length) })}</small></div>
       </div>`;

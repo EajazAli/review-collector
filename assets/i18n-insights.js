@@ -265,3 +265,5 @@ I18N.add({
     "ins.area.f.few": "تذكر {n} فقط من مراجعاتك في هذه الفترة موضوعاً ما، لذا تحتاج مقارنة المواضيع إلى مراجعات أكثر."
   },
 });
+
+I18N.add({ en: { 'ins.area.skipped': '{n} with under 10 reviews left out' }, ar: { 'ins.area.skipped': 'استُبعدت {n} لديها أقل من ١٠ مراجعات' } });

@@ -96,7 +96,8 @@ Deno.serve(async (req: Request) => {
         body: JSON.stringify({
           ...(t.length ? { includedPrimaryTypes: t } : {}),
           maxResultCount: 20,
-          rankPreference: 'DISTANCE',
+          // The 20 best-known places in the whole circle, not just the 20 closest (which in a busy area cover only a street)
+          rankPreference: 'POPULARITY',
           languageCode: lang,
           regionCode: 'SA',
           locationRestriction: { circle: { center: home.location, radius } },
